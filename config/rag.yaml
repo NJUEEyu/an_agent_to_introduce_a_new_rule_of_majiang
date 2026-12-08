@@ -1,0 +1,5 @@
+top_k: 5
+max_context_chars: 3000 # 回答的最大长度
+no_answer_text: "知识库中没有找到相关资料，无法回答这个问题。"
+default_mode: hybrid          # dense | sparse | hybrid
+use_rerank: false             # 是否默认走两阶段检索

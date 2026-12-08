@@ -1,0 +1,59 @@
+# Milvus 连接
+milvus_uri: http://localhost:19530
+milvus_token: ""          # 本地 standalone 无鉴权，留空；密钥不要写这里
+
+# Collection
+collection_name: rag_docs
+dim: 1024                 # 必须与 embedding 模型输出维度一致
+max_length: 3000 #原始文档的最大长度
+head_max_length: 128  #标题的最大长度
+
+# 进行稠密向量的嵌入
+embedding:
+  provider: dashscope
+  model_name: qwen3.7-text-embedding-flash
+
+
+# 索引与检索
+index_type: AUTOINDEX #标题文本的索引
+dense:
+  metric_type: COSINE
+  index_type: AUTOINDEX
+  index_params:
+    M: 16
+    efConstruction: 200
+  search_params:
+    ef: 64
+  k: 3
+
+sparse:
+  index_type: SPARSE_INVERTED_INDEX
+  metric_type: BM25
+  k: 3
+
+analyzer_type: chinese #分词使用的类型
+
+
+# 混合检索（dense + BM25）
+hybrid:
+  enable: true
+  mode: rrf               # rrf | weighted
+  recall_factor: 3        # 重排系数，返回k条时单一召回k*recall_factor条
+  dense_weight: 0.7       # mode=weighted 时生效
+  sparse_weight: 0.3
+  rrf_k: 60
+
+# cross-encoder 精排
+rerank:
+  model_name: gte-rerank-v2
+  timeout: 5 # 单位：秒；超过就降级为召回顺序
+
+# 知识库
+data_path: data                       # 相对项目根目录
+md5_hex_store: md5_milvus.txt         # 与 Chroma 的 md5.txt 分开
+allow_knowledge_type: ["txt","pdf","md","markdown"]  # 库中可以读取的文件类型
+insert_batch_size: 200  # 每次最多向库中加载多少条记录
+# 文本分割器
+chunk_size: 200
+chunk_overlap: 20
+separators: ['，','。',',','.','?','？','\n\n','\n','!','！']

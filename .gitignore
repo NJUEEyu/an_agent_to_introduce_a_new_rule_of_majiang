@@ -1,0 +1,38 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# 密钥文件（含 dashscope apikey / milvus 凭据，切勿提交）
+.env
+# 容器挂载用的 Milvus 用户配置（docker-compose 里 ./configs/milvus/user.yaml）
+configs/milvus/user.yaml
+# 同一份配置的本地副本，内容与上面完全相同
+config/milvus_user.yaml
+# 同上，纯重复文件（建议只保留一处，删掉这个）
+config/user.yaml
+
+# 运行时产物
+md5_milvus.txt
+md5.txt
+logs/
+volumes/
+# LangGraph checkpoint 数据库（含 -wal / -shm）
+checkpoints/
+chroma_db/
+
+# 临时截图 / 调试图片 / 备份文件，不属于源码
+image.png
+屏幕截图 *.png
+data/*.jpg
+model/原有错误实现.txt
+
+# 存储记忆的sqlite数据库
+checkpoints.sqlite
+checkpoints.sqlite-*

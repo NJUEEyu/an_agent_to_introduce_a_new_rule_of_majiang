@@ -1,0 +1,17 @@
+mcp:
+  weather:
+    module: mcp_servers.weather_server
+    transport: stdio
+    # Open-Meteo 请求参数（父进程读取后经环境变量传给子进程，
+    # 子进程不 import config_handler，避免 YAML 出错时天气服务直接起不来）
+    http_timeout: 8        # 单次 HTTP 请求超时（秒）
+    http_retries: 1        # 单次请求的额外重试次数（0 = 不重试）
+    total_budget: 15       # 整次 get_weather 的总时间预算（秒），超了就快速放弃
+
+checkpoint:
+  backend: sqlite
+  path: checkpoints/db.sqlite     # 相对项目根；WAL 模式会在同目录生成 -wal / -shm
+
+memory:
+  max_messages: 50
+  keep_recent: 10

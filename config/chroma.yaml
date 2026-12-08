@@ -1,0 +1,13 @@
+#向量库使用
+collection_name: agent
+persist_directory: chroma_db
+k: 3
+data_path: data
+md5_hex_store: md5.txt
+allow_knowledge_type: ["txt","pdf"]
+
+#文本分割器使用
+chunk_size: 200
+chunk_overlap: 20
+separators: ['，','。',',','.','?','？','\n\n','\n','!','！']
+max_char_number: 40 #文本长度大于此值时进行分割
